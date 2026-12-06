@@ -860,6 +860,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.resolve_version.outputs.version }}
+          # Keep the 1.0.0 candidate private until Xycloud is ready.
+          draft: true
           body_path: changelog.txt
           files: latest.json
           fail_on_unmatched_files: true
