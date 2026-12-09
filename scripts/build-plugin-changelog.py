@@ -28,8 +28,8 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_API_BASE = "https://api.github.com"
-DEFAULT_SOURCE_REPO = "ootools/OTools"  # 插件源码所在仓库
-DEFAULT_RELEASE_REPO = "ootools/otools-publish"  # 插件 Release 所在仓库
+DEFAULT_SOURCE_REPO = "ootools/otools-core"  # 插件源码所在仓库
+DEFAULT_RELEASE_REPO = "ootools/otools"  # 插件 Release 所在仓库
 DEFAULT_PATH_PREFIX = "plugins"
 DEFAULT_TAG_PREFIX = "plugin"  # `.oplg` 包用 `plugin-<packid>-v<version>`；独立 APP 用 `plugin-app-<packid>-v<version>`
 DEFAULT_MAX_COMMITS = 30

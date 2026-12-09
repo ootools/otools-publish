@@ -25,7 +25,7 @@ from pathlib import Path
 
 DEFAULT_API_URL = "https://otools-api.lingyun.net/api/v1/otools/plugin/publish"
 DEFAULT_WEBSITE_BASE_URL = "https://otools.lingyun.net"
-DEFAULT_RELEASE_REPO = "ootools/otools-publish"
+DEFAULT_RELEASE_REPO = "ootools/otools"
 LOGO_FILE_NAME = "logo.svg"
 LOGO_DIR_NAME = "plugin-logos"
 

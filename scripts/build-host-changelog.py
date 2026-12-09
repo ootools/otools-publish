@@ -31,8 +31,8 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_API_BASE = "https://api.github.com"
-DEFAULT_SOURCE_REPO = "ootools/OTools"        # 宿主源码所在仓库
-DEFAULT_RELEASE_REPO = "ootools/otools-publish"  # 宿主 Release 所在仓库（latest.json 也在这里）
+DEFAULT_SOURCE_REPO = "ootools/otools-core"        # 宿主源码所在仓库
+DEFAULT_RELEASE_REPO = "ootools/otools"  # 宿主 Release 所在仓库（latest.json 也在这里）
 DEFAULT_MAX_COMMITS = 30
 DEFAULT_TIMEOUT = 30
 MULTILINE_EOF = "CHANGELOG_EOF"

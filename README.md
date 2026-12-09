@@ -44,7 +44,7 @@ Windows 宿主构建在该步骤内使用 `opt-level=2`、`LTO=off`、16 个 cod
 | 安装包（保留历史） | `plugin-app-<packid>-v<version>` | `.dmg` / `.app.tar.gz` / `-setup.exe` / `.AppImage` … + `.sig` |
 
 ```
-更新端点：https://github.com/ootools/otools-publish/releases/download/plugin-app-<packid>/latest.json
+更新端点：https://github.com/ootools/otools/releases/download/plugin-app-<packid>/latest.json
 ```
 
 **为什么不用宿主的 `/releases/latest/`**：GitHub 的 Latest = 「最新的非草稿、非预发布 release」。

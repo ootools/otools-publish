@@ -40,7 +40,7 @@ jobs:
             echo "Missing secret OTOOLS_REPO_TOKEN"
             exit 1
           fi
-          git clone --depth 1 --branch "$OTOOLS_REF" "https://x-access-token:${OTOOLS_TOKEN}@github.com/ootools/OTools.git" OTools
+          git clone --depth 1 --branch "$OTOOLS_REF" "https://x-access-token:${OTOOLS_TOKEN}@github.com/ootools/otools-core.git" OTools
 
       - name: Resolve release version
         id: release_version
@@ -83,7 +83,7 @@ jobs:
             echo "Missing secret OTOOLS_REPO_TOKEN"
             exit 1
           fi
-          git clone --depth 1 --branch "$OTOOLS_REF" "https://x-access-token:${OTOOLS_TOKEN}@github.com/ootools/OTools.git" OTools
+          git clone --depth 1 --branch "$OTOOLS_REF" "https://x-access-token:${OTOOLS_TOKEN}@github.com/ootools/otools-core.git" OTools
           cd OTools
           git submodule set-url vendor/otools-plugin-sdk "https://x-access-token:${OTOOLS_TOKEN}@github.com/ootools/otools-plugin-sdk.git"
           git submodule set-url vendor/tauri-remote-service "https://x-access-token:${OTOOLS_TOKEN}@github.com/ootools/tauri-remote-service.git"

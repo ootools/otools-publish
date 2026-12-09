@@ -106,15 +106,15 @@ class RenderChangelogTests(unittest.TestCase):
 class BuildCommitsUrlTests(unittest.TestCase):
     def test_with_since(self) -> None:
         url = module.build_commits_url(
-            "https://api.github.com", "ootools/OTools", "plugins/otools-dbm", "2026-09-16T17:31:49Z"
+            "https://api.github.com", "ootools/otools-core", "plugins/otools-dbm", "2026-09-16T17:31:49Z"
         )
-        self.assertIn("/repos/ootools/OTools/commits?", url)
+        self.assertIn("/repos/ootools/otools-core/commits?", url)
         self.assertIn("path=plugins%2Fotools-dbm", url)
         self.assertIn("since=2026-09-16T17%3A31%3A49Z", url)
 
     def test_without_since(self) -> None:
         url = module.build_commits_url(
-            "https://api.github.com", "ootools/OTools", "plugins/otools-dbm", ""
+            "https://api.github.com", "ootools/otools-core", "plugins/otools-dbm", ""
         )
         self.assertNotIn("since=", url)
 

@@ -112,7 +112,7 @@ class BuildPlatformManifestTests(unittest.TestCase):
             version="0.2.6",
             os_key="linux",
             arch="x86_64",
-            release_repo="ootools/otools-publish",
+            release_repo="ootools/otools",
             artifact_tag="plugin-app-otools-git-v0.2.6",
         )
 
@@ -120,7 +120,7 @@ class BuildPlatformManifestTests(unittest.TestCase):
         self.assertEqual(manifest["platforms"]["linux-x86_64"]["signature"], "s-img")
         self.assertEqual(
             manifest["platforms"]["linux-x86_64-appimage"]["url"],
-            "https://github.com/ootools/otools-publish/releases/download/"
+            "https://github.com/ootools/otools/releases/download/"
             "plugin-app-otools-git-v0.2.6/app.AppImage",
         )
         self.assertEqual(manifest["platforms"]["linux-x86_64-deb"]["signature"], "s-deb")

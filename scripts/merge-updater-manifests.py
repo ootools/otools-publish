@@ -18,7 +18,7 @@ import re
 import subprocess
 import sys
 
-REPO = "ootools/otools-publish"
+REPO = "ootools/otools"
 
 
 def release_created_at(tag):

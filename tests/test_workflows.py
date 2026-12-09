@@ -229,7 +229,7 @@ console.log(JSON.stringify(result));
 
     def manifest(self, root, build_platform):
         script = self.step("Generate platform latest.json").split("python - <<'PY'\n", 1)[1].rsplit("          PY", 1)[0]
-        script = dedent(script).replace("${{ needs.resolve_version.outputs.version }}", "0.7.4").replace("${{ github.repository }}", "ootools/otools-publish").replace("${{ matrix.platform }}", "macos-x64-cross").replace("${{ github.event.inputs.build_platform }}", build_platform)
+        script = dedent(script).replace("${{ needs.resolve_version.outputs.version }}", "0.7.4").replace("${{ github.repository }}", "ootools/otools").replace("${{ matrix.platform }}", "macos-x64-cross").replace("${{ github.event.inputs.build_platform }}", build_platform)
         bundle = root / "release-assets/darwin-x86_64"
         bundle.mkdir(parents=True)
         (bundle / "OTools_0.7.4_x86_64.app.tar.gz").write_text("updater payload")
@@ -297,7 +297,7 @@ console.log(JSON.stringify(result));
                 path, data = self.manifest(Path(temp), input_value)
                 self.assertEqual(path.name, "latest-macos-x64-cross.json")
                 self.assertNotIn("candidate_only", data)
-                entry = {"signature": "updater signature", "url": "https://github.com/ootools/otools-publish/releases/download/v0.7.4/OTools_0.7.4_x86_64.app.tar.gz"}
+                entry = {"signature": "updater signature", "url": "https://github.com/ootools/otools/releases/download/v0.7.4/OTools_0.7.4_x86_64.app.tar.gz"}
                 self.assertEqual(data["platforms"], {"darwin-x86_64":entry,"darwin-x86_64-app":entry})
 
     def test_explicit_candidate_manifest_has_no_release_url_or_arm_platform(self):
@@ -316,7 +316,7 @@ class HostCompleteFormalManifestTests(unittest.TestCase):
     manifest = HostFormalMacosX64ReleaseTests.manifest
     def merge(self, root, remote=None):
         script = self.step("Merge updater latest.json").split("python - <<'PY'\n", 1)[1].rsplit("          PY", 1)[0]
-        script = dedent(script).replace("${{ needs.resolve_version.outputs.version }}", "0.7.4").replace("${{ github.repository }}", "ootools/otools-publish")
+        script = dedent(script).replace("${{ needs.resolve_version.outputs.version }}", "0.7.4").replace("${{ github.repository }}", "ootools/otools")
         stub = "import io, json, urllib.request, urllib.error\nremote = json.loads(" + repr(json.dumps(remote)) + ")\ndef fake_urlopen(url):\n    if remote is None:\n        raise urllib.error.URLError('no remote fixture')\n    return io.BytesIO(json.dumps(remote).encode('utf-8'))\nurllib.request.urlopen = fake_urlopen\n"
         return subprocess.run([sys.executable, "-c", stub + script], cwd=root, capture_output=True, text=True)
 
@@ -324,9 +324,9 @@ class HostCompleteFormalManifestTests(unittest.TestCase):
         destination = root / "updater-manifests"
         destination.mkdir()
         items = {
-            "windows-x86_64":{"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.4/windows.exe", "signature":"windows signature"},
-            "darwin-aarch64":{"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.4/arm.app.tar.gz", "signature":"arm signature"},
-            "linux-x86_64":{"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.4/linux.AppImage", "signature":"linux signature"},
+            "windows-x86_64":{"url":"https://github.com/ootools/otools/releases/download/v0.7.4/windows.exe", "signature":"windows signature"},
+            "darwin-aarch64":{"url":"https://github.com/ootools/otools/releases/download/v0.7.4/arm.app.tar.gz", "signature":"arm signature"},
+            "linux-x86_64":{"url":"https://github.com/ootools/otools/releases/download/v0.7.4/linux.AppImage", "signature":"linux signature"},
         }
         for key, entry in items.items():
             (destination / ("latest-" + key + ".json")).write_text(json.dumps({"version":"0.7.4", "notes":"Release notes", "platforms":{key:entry}}))
@@ -343,7 +343,7 @@ class HostCompleteFormalManifestTests(unittest.TestCase):
             data = json.loads((root / "latest.json").read_text())
             self.assertEqual(data["version"], "0.7.4")
             self.assertEqual(list(data["platforms"]), ["darwin-aarch64", "darwin-x86_64", "darwin-x86_64-app", "linux-x86_64", "windows-x86_64"])
-            self.assertEqual(data["platforms"]["darwin-x86_64"], {"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.4/OTools_0.7.4_x86_64.app.tar.gz", "signature":"updater signature"})
+            self.assertEqual(data["platforms"]["darwin-x86_64"], {"url":"https://github.com/ootools/otools/releases/download/v0.7.4/OTools_0.7.4_x86_64.app.tar.gz", "signature":"updater signature"})
 
     def test_missing_intel_fails_before_latest_write_even_with_candidate_metadata(self):
         with tempfile.TemporaryDirectory(prefix="otools-missing-intel-") as temp:
@@ -359,7 +359,7 @@ class HostCompleteFormalManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="otools-remote-version-") as temp:
             root = Path(temp)
             self.fragments(root)
-            result = self.merge(root, {"version":"0.7.3", "platforms":{"darwin-x86_64":{"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.3/intel.app.tar.gz", "signature":"old signature"}}})
+            result = self.merge(root, {"version":"0.7.3", "platforms":{"darwin-x86_64":{"url":"https://github.com/ootools/otools/releases/download/v0.7.3/intel.app.tar.gz", "signature":"old signature"}}})
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("darwin-x86_64", result.stderr)
             self.assertFalse((root / "latest.json").exists())
@@ -368,10 +368,10 @@ class HostCompleteFormalManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="otools-remote-same-version-") as temp:
             root = Path(temp)
             self.fragments(root)
-            result = self.merge(root, {"version":"0.7.4", "platforms":{"darwin-x86_64":{"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.4/intel.app.tar.gz", "signature":"verified Intel signature"}}})
+            result = self.merge(root, {"version":"0.7.4", "platforms":{"darwin-x86_64":{"url":"https://github.com/ootools/otools/releases/download/v0.7.4/intel.app.tar.gz", "signature":"verified Intel signature"}}})
             self.assertEqual(result.returncode, 0, result.stderr)
             data = json.loads((root / "latest.json").read_text())
-            self.assertEqual(data["platforms"]["darwin-x86_64"], {"url":"https://github.com/ootools/otools-publish/releases/download/v0.7.4/intel.app.tar.gz", "signature":"verified Intel signature"})
+            self.assertEqual(data["platforms"]["darwin-x86_64"], {"url":"https://github.com/ootools/otools/releases/download/v0.7.4/intel.app.tar.gz", "signature":"verified Intel signature"})
 
 
 class HostWindowsMemoryWorkflowTests(unittest.TestCase):

@@ -57,11 +57,11 @@ def make_plugin(*, with_logo: bool = True, nested: bool = False, packid: str = "
 class SyncPluginMarketTests(unittest.TestCase):
     def test_build_package_url(self) -> None:
         url = module.build_package_url(
-            "ootools/otools-publish", "plugin-otools-git-v0.1.0", "otools-git", "0.1.0"
+            "ootools/otools", "plugin-otools-git-v0.1.0", "otools-git", "0.1.0"
         )
         self.assertEqual(
             url,
-            "https://github.com/ootools/otools-publish/releases/download/"
+            "https://github.com/ootools/otools/releases/download/"
             "plugin-otools-git-v0.1.0/otools-git-0.1.0.oplg",
         )
 
@@ -111,7 +111,7 @@ class SyncPluginMarketTests(unittest.TestCase):
             "otools-git",
             "0.1.0",
             "https://otools.lingyun.net/plugin-logos/otools-git.svg",
-            "https://github.com/ootools/otools-publish/releases/download/t/a.oplg",
+            "https://github.com/ootools/otools/releases/download/t/a.oplg",
             True,
         )
         self.assertEqual(payload["packid"], "otools-git")

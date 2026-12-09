@@ -17,7 +17,7 @@
     python scripts/build-plugin-app-latest-json.py platform \\
       --plugin-dir plugins/otools-git --version 0.2.6 \\
       --artifact-dir dist-artifacts --platform macos-latest \\
-      --release-repo ootools/otools-publish \\
+      --release-repo ootools/otools \\
       --artifact-tag plugin-app-otools-git-v0.2.6 \\
       --output latest-macos-latest.json
 
@@ -41,7 +41,7 @@ import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_RELEASE_REPO = "ootools/otools-publish"
+DEFAULT_RELEASE_REPO = "ootools/otools"
 DEFAULT_NOTES = "See the assets to download this version and install."
 MULTILINE_EOF = "LATEST_JSON_EOF"
 
