@@ -48,6 +48,7 @@ on:
           - otools-imgup
           - otools-mac-helper
           - otools-markdown
+          - otools-microvm
           - otools-mqtt
           - otools-nav
           - otools-ngork
